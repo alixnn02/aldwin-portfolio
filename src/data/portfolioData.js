@@ -9,8 +9,8 @@ export const TECH_STACK = [
   "Postgres",
   "MySQL",
   "Java",
-  "C#",
-  "Supabase",
+  "Springboot",
+  "CSS",
   "HTML",
 ];
 
@@ -21,9 +21,7 @@ export const FILTER_OPTIONS = [
   "Python",
   "FastAPI",
   "Postgres",
-  "TypeScript",
   "JavaScript",
-  "Supabase",
 ];
 
 export const PROJECTS = [
