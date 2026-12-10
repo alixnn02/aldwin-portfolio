@@ -1302,8 +1302,8 @@ export default function App() {
                   <strong className="text-zinc-900 dark:text-white">
                     Tech Stack:
                   </strong>{" "}
-                  Python, Node.js, JavaScript, TypeScript, Java, springboot,
-                  React, FastAPI, Postgres, MySQL, HTML, Tailwind CSS
+                  Python, Node.js, JavaScript, Java, springboot, React, FastAPI,
+                  Postgres, MySQL, HTML, Tailwind CSS
                 </p>
               </div>
             </div>
