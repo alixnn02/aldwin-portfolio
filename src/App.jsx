@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -20,25 +20,27 @@ import {
   Terminal,
   User,
   X,
-} from 'lucide-react';
+} from "lucide-react";
 import {
   FILTER_OPTIONS,
   PROJECTS,
   TECH_STACK,
   TIMELINE,
-} from './data/portfolioData.js';
+} from "./data/portfolioData.js";
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('portfolio_theme') === 'light' ? 'light' : 'dark';
+      return localStorage.getItem("portfolio_theme") === "light"
+        ? "light"
+        : "dark";
     } catch {
-      return 'dark';
+      return "dark";
     }
   });
-  const [heroTab, setHeroTab] = useState('stack');
-  const [activeFilter, setActiveFilter] = useState('All');
-  const [timelineTab, setTimelineTab] = useState('all');
+  const [heroTab, setHeroTab] = useState("stack");
+  const [activeFilter, setActiveFilter] = useState("All");
+  const [timelineTab, setTimelineTab] = useState("all");
   const [selectedProject, setSelectedProject] = useState(null);
   const [resumeOpen, setResumeOpen] = useState(false);
 
@@ -47,19 +49,23 @@ export default function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   // Toast & contact form state
-  const [toastMsg, setToastMsg] = useState('');
-  const [contactStatus, setContactStatus] = useState('');
-  const [formState, setFormState] = useState({ name: '', email: '', message: '' });
+  const [toastMsg, setToastMsg] = useState("");
+  const [contactStatus, setContactStatus] = useState("");
+  const [formState, setFormState] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
+    if (theme === "dark") {
+      root.classList.add("dark");
     } else {
-      root.classList.remove('dark');
+      root.classList.remove("dark");
     }
     try {
-      localStorage.setItem('portfolio_theme', theme);
+      localStorage.setItem("portfolio_theme", theme);
     } catch {
       // ignore storage errors
     }
@@ -67,20 +73,20 @@ export default function App() {
 
   useEffect(() => {
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         setSelectedProject(null);
         setResumeOpen(false);
         if (drawerMounted) closeMobileDrawer();
       }
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [drawerMounted]);
 
   const showToast = (msg) => {
     setToastMsg(msg);
     clearTimeout(window._portfolioToastTimer);
-    window._portfolioToastTimer = setTimeout(() => setToastMsg(''), 2400);
+    window._portfolioToastTimer = setTimeout(() => setToastMsg(""), 2400);
   };
 
   const openMobileDrawer = () => {
@@ -96,11 +102,11 @@ export default function App() {
   };
 
   const copyEmail = () => {
-    const email = 'aldwinbarba@gmail.com';
+    const email = "aldwinbarba@gmail.com";
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard
         .writeText(email)
-        .then(() => showToast('Copied aldwinbarba@gmail.com'))
+        .then(() => showToast("Copied aldwinbarba@gmail.com"))
         .catch(() => showToast(`Email: ${email}`));
     } else {
       showToast(`Email: ${email}`);
@@ -111,23 +117,27 @@ export default function App() {
     e.preventDefault();
     const { name, email, message } = formState;
     const subject = encodeURIComponent(`Portfolio Inquiry from ${name.trim()}`);
-    const body = encodeURIComponent(`Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`);
-    const mailtoLink = document.createElement('a');
+    const body = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`,
+    );
+    const mailtoLink = document.createElement("a");
     mailtoLink.href = `mailto:aldwinbarba@gmail.com?subject=${subject}&body=${body}`;
     mailtoLink.click();
 
-    setContactStatus('Opening your email app to send to aldwinbarba@gmail.com...');
-    showToast('Opening email client...');
-    setFormState({ name: '', email: '', message: '' });
+    setContactStatus(
+      "Opening your email app to send to aldwinbarba@gmail.com...",
+    );
+    showToast("Opening email client...");
+    setFormState({ name: "", email: "", message: "" });
   };
 
   const filteredProjects =
-    activeFilter === 'All'
+    activeFilter === "All"
       ? PROJECTS
       : PROJECTS.filter((p) => p.tags.includes(activeFilter));
 
   const filteredTimeline =
-    timelineTab === 'all'
+    timelineTab === "all"
       ? TIMELINE
       : TIMELINE.filter((item) => item.type === timelineTab);
 
@@ -153,16 +163,28 @@ export default function App() {
           </a>
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600 dark:text-zinc-400">
-            <a href="#about" className="hover:text-zinc-900 dark:hover:text-white transition-colors">
+            <a
+              href="#about"
+              className="hover:text-zinc-900 dark:hover:text-white transition-colors"
+            >
               About
             </a>
-            <a href="#projects" className="hover:text-zinc-900 dark:hover:text-white transition-colors">
+            <a
+              href="#projects"
+              className="hover:text-zinc-900 dark:hover:text-white transition-colors"
+            >
               Projects
             </a>
-            <a href="#experience" className="hover:text-zinc-900 dark:hover:text-white transition-colors">
+            <a
+              href="#experience"
+              className="hover:text-zinc-900 dark:hover:text-white transition-colors"
+            >
               Experience
             </a>
-            <a href="#contact" className="hover:text-zinc-900 dark:hover:text-white transition-colors">
+            <a
+              href="#contact"
+              className="hover:text-zinc-900 dark:hover:text-white transition-colors"
+            >
               Contact
             </a>
           </nav>
@@ -179,10 +201,16 @@ export default function App() {
             <button
               type="button"
               aria-label="Toggle color theme"
-              onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+              onClick={() =>
+                setTheme((prev) => (prev === "dark" ? "light" : "dark"))
+              }
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 dark:border-white/10 bg-white dark:bg-white/5 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/10 transition-colors"
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              {theme === "dark" ? (
+                <Sun className="w-4 h-4" />
+              ) : (
+                <Moon className="w-4 h-4" />
+              )}
             </button>
             <button
               type="button"
@@ -207,12 +235,12 @@ export default function App() {
           <div
             onClick={closeMobileDrawer}
             className={`fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-300 ${
-              drawerOpen ? 'opacity-100' : 'opacity-0'
+              drawerOpen ? "opacity-100" : "opacity-0"
             }`}
           />
           <aside
             className={`relative ml-auto flex h-full w-72 max-w-[82vw] flex-col justify-between border-l border-zinc-200 dark:border-white/10 bg-white dark:bg-surface p-5 shadow-2xl transition-transform duration-300 ease-out ${
-              drawerOpen ? 'translate-x-0' : 'translate-x-full'
+              drawerOpen ? "translate-x-0" : "translate-x-full"
             }`}
           >
             <div>
@@ -221,7 +249,9 @@ export default function App() {
                   <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-500 to-indigo-600 text-white font-mono text-xs font-bold">
                     AB
                   </div>
-                  <span className="text-sm font-semibold text-zinc-900 dark:text-white">Menu</span>
+                  <span className="text-sm font-semibold text-zinc-900 dark:text-white">
+                    Menu
+                  </span>
                 </div>
                 <button
                   type="button"
@@ -298,17 +328,32 @@ export default function App() {
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-[1.1]">
-                Building clean web apps &amp;{' '}
+                Building clean web apps &amp;{" "}
                 <span className="bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-500 bg-clip-text text-transparent">
                   reliable backends.
                 </span>
               </h1>
 
               <p className="max-w-2xl text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                I&apos;m <span className="font-semibold text-zinc-900 dark:text-zinc-200">Aldwin Barba</span>, a Computer Science graduate from STI College. I build interactive web applications and backend services using{' '}
-                <span className="font-mono text-sm text-cyan-600 dark:text-cyan-400">Python</span>,{' '}
-                <span className="font-mono text-sm text-cyan-600 dark:text-cyan-400">Node.js</span>, and{' '}
-                <span className="font-mono text-sm text-cyan-600 dark:text-cyan-400">React</span>—with a focus on problem solving, teamwork, and reliable delivery.
+                I&apos;m{" "}
+                <span className="font-semibold text-zinc-900 dark:text-zinc-200">
+                  Aldwin Barba
+                </span>
+                , a Computer Science graduate from STI College. I build
+                interactive web applications and backend services using{" "}
+                <span className="font-mono text-sm text-cyan-600 dark:text-cyan-400">
+                  Python
+                </span>
+                ,{" "}
+                <span className="font-mono text-sm text-cyan-600 dark:text-cyan-400">
+                  Node.js
+                </span>
+                , and{" "}
+                <span className="font-mono text-sm text-cyan-600 dark:text-cyan-400">
+                  React
+                </span>
+                —with a focus on problem solving, teamwork, and reliable
+                delivery.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -350,22 +395,22 @@ export default function App() {
                   <div className="flex items-center gap-1 rounded-lg bg-zinc-200/70 dark:bg-black/40 p-0.5 text-xs font-mono">
                     <button
                       type="button"
-                      onClick={() => setHeroTab('stack')}
+                      onClick={() => setHeroTab("stack")}
                       className={`rounded-md px-2.5 py-1 transition-all ${
-                        heroTab === 'stack'
-                          ? 'bg-white dark:bg-white/10 text-zinc-900 dark:text-white font-medium shadow-sm'
-                          : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                        heroTab === "stack"
+                          ? "bg-white dark:bg-white/10 text-zinc-900 dark:text-white font-medium shadow-sm"
+                          : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
                       }`}
                     >
                       stack.json
                     </button>
                     <button
                       type="button"
-                      onClick={() => setHeroTab('strengths')}
+                      onClick={() => setHeroTab("strengths")}
                       className={`rounded-md px-2.5 py-1 transition-all ${
-                        heroTab === 'strengths'
-                          ? 'bg-white dark:bg-white/10 text-zinc-900 dark:text-white font-medium shadow-sm'
-                          : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                        heroTab === "strengths"
+                          ? "bg-white dark:bg-white/10 text-zinc-900 dark:text-white font-medium shadow-sm"
+                          : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
                       }`}
                     >
                       focus.ts
@@ -373,60 +418,110 @@ export default function App() {
                   </div>
                 </div>
                 <div className="p-5 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto">
-                  {heroTab === 'stack' ? (
+                  {heroTab === "stack" ? (
                     <pre className="text-zinc-800 dark:text-zinc-200">
                       <code>
-                        <span className="text-zinc-400">{'{'}</span>
-                        {'\n  '}
-                        <span className="text-cyan-600 dark:text-cyan-400">&quot;developer&quot;</span>:{' '}
-                        <span className="text-emerald-600 dark:text-emerald-400">&quot;Aldwin Barba&quot;</span>,
-                        {'\n  '}
-                        <span className="text-cyan-600 dark:text-cyan-400">&quot;degree&quot;</span>:{' '}
-                        <span className="text-emerald-600 dark:text-emerald-400">&quot;B.S. Computer Science&quot;</span>,
-                        {'\n  '}
-                        <span className="text-cyan-600 dark:text-cyan-400">&quot;almaMater&quot;</span>:{' '}
-                        <span className="text-emerald-600 dark:text-emerald-400">&quot;STI College&quot;</span>,
-                        {'\n  '}
-                        <span className="text-cyan-600 dark:text-cyan-400">&quot;coreStack&quot;</span>: [
-                        {'\n    '}
-                        <span className="text-amber-600 dark:text-amber-300">&quot;Python&quot;</span>,
-                        {'\n    '}
-                        <span className="text-amber-600 dark:text-amber-300">&quot;Node.js&quot;</span>,
-                        {'\n    '}
-                        <span className="text-amber-600 dark:text-amber-300">&quot;React&quot;</span>,
-                        {'\n    '}
-                        <span className="text-amber-600 dark:text-amber-300">&quot;FastAPI&quot;</span>,
-                        {'\n    '}
-                        <span className="text-amber-600 dark:text-amber-300">&quot;Postgres&quot;</span>
-                        {'\n  '}],
-                        {'\n  '}
-                        <span className="text-cyan-600 dark:text-cyan-400">&quot;github&quot;</span>:{' '}
-                        <span className="text-emerald-600 dark:text-emerald-400">&quot;@alixnn02&quot;</span>
-                        {'\n'}
-                        <span className="text-zinc-400">{'}'}</span>
+                        <span className="text-zinc-400">{"{"}</span>
+                        {"\n  "}
+                        <span className="text-cyan-600 dark:text-cyan-400">
+                          &quot;developer&quot;
+                        </span>
+                        :{" "}
+                        <span className="text-emerald-600 dark:text-emerald-400">
+                          &quot;Aldwin Barba&quot;
+                        </span>
+                        ,{"\n  "}
+                        <span className="text-cyan-600 dark:text-cyan-400">
+                          &quot;degree&quot;
+                        </span>
+                        :{" "}
+                        <span className="text-emerald-600 dark:text-emerald-400">
+                          &quot;B.S. Computer Science&quot;
+                        </span>
+                        ,{"\n  "}
+                        <span className="text-cyan-600 dark:text-cyan-400">
+                          &quot;almaMater&quot;
+                        </span>
+                        :{" "}
+                        <span className="text-emerald-600 dark:text-emerald-400">
+                          &quot;STI College&quot;
+                        </span>
+                        ,{"\n  "}
+                        <span className="text-cyan-600 dark:text-cyan-400">
+                          &quot;coreStack&quot;
+                        </span>
+                        : [{"\n    "}
+                        <span className="text-amber-600 dark:text-amber-300">
+                          &quot;Python&quot;
+                        </span>
+                        ,{"\n    "}
+                        <span className="text-amber-600 dark:text-amber-300">
+                          &quot;Node.js&quot;
+                        </span>
+                        ,{"\n    "}
+                        <span className="text-amber-600 dark:text-amber-300">
+                          &quot;React&quot;
+                        </span>
+                        ,{"\n    "}
+                        <span className="text-amber-600 dark:text-amber-300">
+                          &quot;FastAPI&quot;
+                        </span>
+                        ,{"\n    "}
+                        <span className="text-amber-600 dark:text-amber-300">
+                          &quot;Postgres&quot;
+                        </span>
+                        {"\n  "}],
+                        {"\n  "}
+                        <span className="text-cyan-600 dark:text-cyan-400">
+                          &quot;github&quot;
+                        </span>
+                        :{" "}
+                        <span className="text-emerald-600 dark:text-emerald-400">
+                          &quot;@alixnn02&quot;
+                        </span>
+                        {"\n"}
+                        <span className="text-zinc-400">{"}"}</span>
                       </code>
                     </pre>
                   ) : (
                     <pre className="text-zinc-800 dark:text-zinc-200">
                       <code>
-                        <span className="text-indigo-600 dark:text-indigo-400">export const</span> engineeringFocus ={' '}
-                        <span className="text-zinc-400">{'{'}</span>
-                        {'\n  '}
-                        <span className="text-cyan-600 dark:text-cyan-400">strengths</span>: [
-                        {'\n    '}
-                        <span className="text-emerald-600 dark:text-emerald-400">&quot;Problem solving&quot;</span>,
-                        {'\n    '}
-                        <span className="text-emerald-600 dark:text-emerald-400">&quot;Teamwork &amp; communication&quot;</span>,
-                        {'\n    '}
-                        <span className="text-emerald-600 dark:text-emerald-400">&quot;Testing &amp; QA&quot;</span>,
-                        {'\n    '}
-                        <span className="text-emerald-600 dark:text-emerald-400">&quot;CI / CD basics&quot;</span>
-                        {'\n  '}],
-                        {'\n  '}
-                        <span className="text-cyan-600 dark:text-cyan-400">mindset</span>:{' '}
-                        <span className="text-amber-600 dark:text-amber-300">&quot;Clean, reliable delivery&quot;</span>
-                        {'\n'}
-                        <span className="text-zinc-400">{'}'}</span>;
+                        <span className="text-indigo-600 dark:text-indigo-400">
+                          export const
+                        </span>{" "}
+                        engineeringFocus ={" "}
+                        <span className="text-zinc-400">{"{"}</span>
+                        {"\n  "}
+                        <span className="text-cyan-600 dark:text-cyan-400">
+                          strengths
+                        </span>
+                        : [{"\n    "}
+                        <span className="text-emerald-600 dark:text-emerald-400">
+                          &quot;Problem solving&quot;
+                        </span>
+                        ,{"\n    "}
+                        <span className="text-emerald-600 dark:text-emerald-400">
+                          &quot;Teamwork &amp; communication&quot;
+                        </span>
+                        ,{"\n    "}
+                        <span className="text-emerald-600 dark:text-emerald-400">
+                          &quot;Testing &amp; QA&quot;
+                        </span>
+                        ,{"\n    "}
+                        <span className="text-emerald-600 dark:text-emerald-400">
+                          &quot;CI / CD basics&quot;
+                        </span>
+                        {"\n  "}],
+                        {"\n  "}
+                        <span className="text-cyan-600 dark:text-cyan-400">
+                          mindset
+                        </span>
+                        :{" "}
+                        <span className="text-amber-600 dark:text-amber-300">
+                          &quot;Clean, reliable delivery&quot;
+                        </span>
+                        {"\n"}
+                        <span className="text-zinc-400">{"}"}</span>;
                       </code>
                     </pre>
                   )}
@@ -437,7 +532,10 @@ export default function App() {
         </section>
 
         {/* Bento Grid: About & Toolkit */}
-        <section id="about" className="py-14 border-t border-zinc-200/80 dark:border-white/10">
+        <section
+          id="about"
+          className="py-14 border-t border-zinc-200/80 dark:border-white/10"
+        >
           <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 mb-2">
@@ -455,23 +553,41 @@ export default function App() {
                 <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
                   <Terminal className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">About Me</h3>
+                <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">
+                  About Me
+                </h3>
                 <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                  I&apos;m Aldwin Barba, a Computer Science graduate from STI College. I enjoy building clean, reliable software — from user-friendly React frontends to Python and Node.js backends. I value pragmatic problem solving, strong collaboration, and continuous learning.
+                  I&apos;m Aldwin Barba, a Computer Science graduate from STI
+                  College. I enjoy building clean, reliable software — from
+                  user-friendly React frontends to Python and Node.js backends.
+                  I value pragmatic problem solving, strong collaboration, and
+                  continuous learning.
                 </p>
               </div>
               <div className="grid grid-cols-3 gap-3 pt-4 border-t border-zinc-100 dark:border-white/10">
                 <div>
-                  <div className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">4+</div>
-                  <div className="text-xs text-zinc-500 dark:text-zinc-400">Core Projects</div>
+                  <div className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">
+                    4+
+                  </div>
+                  <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                    Core Projects
+                  </div>
                 </div>
                 <div>
-                  <div className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">Full-Stack</div>
-                  <div className="text-xs text-zinc-500 dark:text-zinc-400">React · Node · Python</div>
+                  <div className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">
+                    Full-Stack
+                  </div>
+                  <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                    React · Node · Python
+                  </div>
                 </div>
                 <div>
-                  <div className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">B.S. CS</div>
-                  <div className="text-xs text-zinc-500 dark:text-zinc-400">STI College</div>
+                  <div className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">
+                    B.S. CS
+                  </div>
+                  <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                    STI College
+                  </div>
                 </div>
               </div>
             </div>
@@ -480,30 +596,45 @@ export default function App() {
               <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
                 <Sparkles className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">Core Strengths</h3>
+              <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">
+                Core Strengths
+              </h3>
               <ul className="space-y-3">
                 <li className="flex items-start gap-3 text-sm text-zinc-600 dark:text-zinc-300">
                   <CheckCircle2 className="w-4 h-4 text-cyan-500 mt-0.5 shrink-0" />
                   <span>
-                    <strong className="text-zinc-900 dark:text-white font-medium">Problem solving</strong> — breaking down complex workflows into clean, maintainable systems.
+                    <strong className="text-zinc-900 dark:text-white font-medium">
+                      Problem solving
+                    </strong>{" "}
+                    — breaking down complex workflows into clean, maintainable
+                    systems.
                   </span>
                 </li>
                 <li className="flex items-start gap-3 text-sm text-zinc-600 dark:text-zinc-300">
                   <CheckCircle2 className="w-4 h-4 text-cyan-500 mt-0.5 shrink-0" />
                   <span>
-                    <strong className="text-zinc-900 dark:text-white font-medium">Teamwork &amp; communication</strong> — collaborating across code reviews and Agile ceremonies.
+                    <strong className="text-zinc-900 dark:text-white font-medium">
+                      Teamwork &amp; communication
+                    </strong>{" "}
+                    — collaborating across code reviews and Agile ceremonies.
                   </span>
                 </li>
                 <li className="flex items-start gap-3 text-sm text-zinc-600 dark:text-zinc-300">
                   <CheckCircle2 className="w-4 h-4 text-cyan-500 mt-0.5 shrink-0" />
                   <span>
-                    <strong className="text-zinc-900 dark:text-white font-medium">Testing &amp; quality assurance</strong> — unit and integration tests for release confidence.
+                    <strong className="text-zinc-900 dark:text-white font-medium">
+                      Testing &amp; quality assurance
+                    </strong>{" "}
+                    — unit and integration tests for release confidence.
                   </span>
                 </li>
                 <li className="flex items-start gap-3 text-sm text-zinc-600 dark:text-zinc-300">
                   <CheckCircle2 className="w-4 h-4 text-cyan-500 mt-0.5 shrink-0" />
                   <span>
-                    <strong className="text-zinc-900 dark:text-white font-medium">CI / CD basics</strong> — structured delivery and reliable deployment pipelines.
+                    <strong className="text-zinc-900 dark:text-white font-medium">
+                      CI / CD basics
+                    </strong>{" "}
+                    — structured delivery and reliable deployment pipelines.
                   </span>
                 </li>
               </ul>
@@ -512,7 +643,9 @@ export default function App() {
             <div className="md:col-span-12 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-surface p-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">Primary Tech Stack</h3>
+                  <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">
+                    Primary Tech Stack
+                  </h3>
                   <p className="text-xs text-zinc-500 dark:text-zinc-400">
                     Languages, frameworks, and databases I ship with
                   </p>
@@ -533,7 +666,10 @@ export default function App() {
         </section>
 
         {/* Selected Projects */}
-        <section id="projects" className="py-14 border-t border-zinc-200/80 dark:border-white/10">
+        <section
+          id="projects"
+          className="py-14 border-t border-zinc-200/80 dark:border-white/10"
+        >
           <div className="mb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 mb-2">
@@ -543,7 +679,8 @@ export default function App() {
                 Projects
               </h2>
               <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">
-                Hand-picked examples demonstrating product thinking, code quality, and deployment.
+                Hand-picked examples demonstrating product thinking, code
+                quality, and deployment.
               </p>
             </div>
 
@@ -557,8 +694,8 @@ export default function App() {
                     onClick={() => setActiveFilter(tag)}
                     className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
                       active
-                        ? 'bg-zinc-900 dark:bg-cyan-400 text-white dark:text-zinc-950 shadow-sm'
-                        : 'border border-zinc-200 dark:border-white/10 bg-white dark:bg-surface text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                        ? "bg-zinc-900 dark:bg-cyan-400 text-white dark:text-zinc-950 shadow-sm"
+                        : "border border-zinc-200 dark:border-white/10 bg-white dark:bg-surface text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
                     }`}
                   >
                     {tag}
@@ -632,7 +769,10 @@ export default function App() {
         </section>
 
         {/* Experience & Education */}
-        <section id="experience" className="py-14 border-t border-zinc-200/80 dark:border-white/10">
+        <section
+          id="experience"
+          className="py-14 border-t border-zinc-200/80 dark:border-white/10"
+        >
           <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 mb-2">
@@ -643,15 +783,15 @@ export default function App() {
               </h2>
             </div>
             <div className="inline-flex rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-surface p-1 text-xs font-medium">
-              {['all', 'experience', 'education'].map((tab) => (
+              {["all", "experience", "education"].map((tab) => (
                 <button
                   key={tab}
                   type="button"
                   onClick={() => setTimelineTab(tab)}
                   className={`rounded-lg px-3 py-1.5 capitalize transition-all ${
                     timelineTab === tab
-                      ? 'bg-zinc-900 dark:bg-cyan-400 text-white dark:text-zinc-950'
-                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                      ? "bg-zinc-900 dark:bg-cyan-400 text-white dark:text-zinc-950"
+                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
                   }`}
                 >
                   {tab}
@@ -668,8 +808,12 @@ export default function App() {
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                   <div>
-                    <h3 className="text-lg font-bold text-zinc-900 dark:text-white">{item.title}</h3>
-                    <p className="text-sm text-cyan-600 dark:text-cyan-400 font-medium">{item.org}</p>
+                    <h3 className="text-lg font-bold text-zinc-900 dark:text-white">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-cyan-600 dark:text-cyan-400 font-medium">
+                      {item.org}
+                    </p>
                   </div>
                   <span className="self-start sm:self-auto rounded-full border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/5 px-3 py-1 font-mono text-xs text-zinc-600 dark:text-zinc-300">
                     {item.badge}
@@ -677,7 +821,10 @@ export default function App() {
                 </div>
                 <ul className="space-y-2 mb-4">
                   {item.bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2.5 text-sm text-zinc-600 dark:text-zinc-400">
+                    <li
+                      key={b}
+                      className="flex items-start gap-2.5 text-sm text-zinc-600 dark:text-zinc-400"
+                    >
                       <span className="mt-2 h-1.5 w-1.5 rounded-full bg-cyan-500 shrink-0" />
                       <span>{b}</span>
                     </li>
@@ -699,7 +846,10 @@ export default function App() {
         </section>
 
         {/* Contact Section */}
-        <section id="contact" className="py-14 border-t border-zinc-200/80 dark:border-white/10">
+        <section
+          id="contact"
+          className="py-14 border-t border-zinc-200/80 dark:border-white/10"
+        >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5 space-y-6">
               <div>
@@ -710,7 +860,8 @@ export default function App() {
                   Let&apos;s build something together
                 </h2>
                 <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                  Have a project, role, or collaboration in mind? Reach out directly via email or send a quick message using the form.
+                  Have a project, role, or collaboration in mind? Reach out
+                  directly via email or send a quick message using the form.
                 </p>
               </div>
 
@@ -721,7 +872,9 @@ export default function App() {
                       <Mail className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs text-zinc-500 dark:text-zinc-400">Email</div>
+                      <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                        Email
+                      </div>
                       <div className="truncate text-sm font-medium text-zinc-900 dark:text-white">
                         aldwinbarba@gmail.com
                       </div>
@@ -747,8 +900,12 @@ export default function App() {
                       <Github className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="text-xs text-zinc-500 dark:text-zinc-400">GitHub</div>
-                      <div className="text-sm font-medium text-zinc-900 dark:text-white">@alixnn02</div>
+                      <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                        GitHub
+                      </div>
+                      <div className="text-sm font-medium text-zinc-900 dark:text-white">
+                        @alixnn02
+                      </div>
                     </div>
                   </div>
                   <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-cyan-500 transition-colors" />
@@ -765,8 +922,12 @@ export default function App() {
                       <Linkedin className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="text-xs text-zinc-500 dark:text-zinc-400">LinkedIn</div>
-                      <div className="text-sm font-medium text-zinc-900 dark:text-white">Aldwin Barba</div>
+                      <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                        LinkedIn
+                      </div>
+                      <div className="text-sm font-medium text-zinc-900 dark:text-white">
+                        Aldwin Barba
+                      </div>
                     </div>
                   </div>
                   <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-cyan-500 transition-colors" />
@@ -792,7 +953,9 @@ export default function App() {
                       type="text"
                       required
                       value={formState.name}
-                      onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                      onChange={(e) =>
+                        setFormState({ ...formState, name: e.target.value })
+                      }
                       placeholder="Jane Doe"
                       className="w-full rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-black/30 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
                     />
@@ -809,7 +972,9 @@ export default function App() {
                       type="email"
                       required
                       value={formState.email}
-                      onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                      onChange={(e) =>
+                        setFormState({ ...formState, email: e.target.value })
+                      }
                       placeholder="jane@example.com"
                       className="w-full rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-black/30 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
                     />
@@ -827,7 +992,9 @@ export default function App() {
                     rows={4}
                     required
                     value={formState.message}
-                    onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+                    onChange={(e) =>
+                      setFormState({ ...formState, message: e.target.value })
+                    }
                     placeholder="Tell me about your project or opportunity..."
                     className="w-full rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-black/30 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500 resize-none"
                   />
@@ -841,7 +1008,9 @@ export default function App() {
                     Send Message
                   </button>
                   {contactStatus && (
-                    <span className="text-xs text-emerald-600 dark:text-emerald-400">{contactStatus}</span>
+                    <span className="text-xs text-emerald-600 dark:text-emerald-400">
+                      {contactStatus}
+                    </span>
                   )}
                 </div>
               </form>
@@ -854,7 +1023,10 @@ export default function App() {
         <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 py-8 text-xs text-zinc-500 dark:text-zinc-400">
           <p>© 2026 Aldwin Barba. Built with React &amp; Tailwind CSS.</p>
           <div className="flex items-center gap-4">
-            <a href="#top" className="hover:text-zinc-900 dark:hover:text-white transition-colors">
+            <a
+              href="#top"
+              className="hover:text-zinc-900 dark:hover:text-white transition-colors"
+            >
               Back to top
             </a>
             <button
@@ -1006,9 +1178,14 @@ export default function App() {
               </div>
             </div>
 
-            <div id="resume-printable" className="p-6 sm:p-8 space-y-6 text-sm text-zinc-700 dark:text-zinc-300">
+            <div
+              id="resume-printable"
+              className="p-6 sm:p-8 space-y-6 text-sm text-zinc-700 dark:text-zinc-300"
+            >
               <div className="border-b border-zinc-200 dark:border-white/10 pb-4">
-                <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">Aldwin Barba</h2>
+                <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">
+                  Aldwin Barba
+                </h2>
                 <p className="text-cyan-600 dark:text-cyan-400 font-medium">
                   Computer Science Graduate • Full-Stack Developer
                 </p>
@@ -1024,7 +1201,10 @@ export default function App() {
                   Summary
                 </h3>
                 <p className="leading-relaxed">
-                  Computer Science graduate from STI College who builds interactive web applications and backend services. Core stack includes Python, Node.js, and React, with strong emphasis on problem solving, teamwork, testing, and reliable delivery.
+                  Computer Science graduate from STI College who builds
+                  interactive web applications and backend services. Core stack
+                  includes Python, Node.js, and React, with strong emphasis on
+                  problem solving, teamwork, testing, and reliable delivery.
                 </p>
               </div>
 
@@ -1035,39 +1215,77 @@ export default function App() {
                 <div className="space-y-4">
                   <div>
                     <div className="flex flex-wrap justify-between font-semibold text-zinc-900 dark:text-white">
-                      <span>Web Development Intern — Gamma Oracle Dimension Inc.</span>
-                      <span className="text-xs font-normal text-zinc-500">March 2026 – May 2026</span>
+                      <span>
+                        Web Development Intern — Gamma Oracle Dimension Inc.
+                      </span>
+                      <span className="text-xs font-normal text-zinc-500">
+                        March 2026 – May 2026
+                      </span>
                     </div>
                     <ul className="mt-1.5 list-disc pl-5 space-y-1 text-xs sm:text-sm">
-                      <li>Collaborated on frontend components and testing for internal web apps.</li>
-                      <li>Implemented responsive UI components using React and Tailwind CSS.</li>
-                      <li>Wrote unit and integration tests to improve release confidence.</li>
-                      <li>Participated in code reviews and Agile team ceremonies.</li>
+                      <li>
+                        Collaborated on frontend components and testing for
+                        internal web apps.
+                      </li>
+                      <li>
+                        Implemented responsive UI components using React and
+                        Tailwind CSS.
+                      </li>
+                      <li>
+                        Wrote unit and integration tests to improve release
+                        confidence.
+                      </li>
+                      <li>
+                        Participated in code reviews and Agile team ceremonies.
+                      </li>
                     </ul>
                   </div>
                   <div>
                     <div className="flex flex-wrap justify-between font-semibold text-zinc-900 dark:text-white">
                       <span>Code Green Digital Solution Hackathon (DICT)</span>
-                      <span className="text-xs font-normal text-zinc-500">August 8, 2026</span>
+                      <span className="text-xs font-normal text-zinc-500">
+                        August 8, 2026
+                      </span>
                     </div>
                     <ul className="mt-1.5 list-disc pl-5 space-y-1 text-xs sm:text-sm">
                       <li>
-                        Collaborated with a team to develop GreenLeenks, a web platform promoting recycling, reuse, repair, and other circular economy initiatives.
+                        Collaborated with a team to develop GreenLeenk, a web
+                        platform promoting recycling, reuse, repair, and other
+                        circular economy initiatives.
                       </li>
-                      <li>Built features for organizations to publish initiatives and track community contributions.</li>
-                      <li>Presented the solution as a way to help communities participate in sustainable activities.</li>
+                      <li>
+                        Built features for organizations to publish initiatives
+                        and track community contributions.
+                      </li>
+                      <li>
+                        Presented the solution as a way to help communities
+                        participate in sustainable activities.
+                      </li>
                     </ul>
                   </div>
                   <div>
                     <div className="flex flex-wrap justify-between font-semibold text-zinc-900 dark:text-white">
                       <span>Capstone Project — Lingua</span>
-                      <span className="text-xs font-normal text-zinc-500">Full-Stack Lead</span>
+                      <span className="text-xs font-normal text-zinc-500">
+                        Full-Stack Lead
+                      </span>
                     </div>
                     <ul className="mt-1.5 list-disc pl-5 space-y-1 text-xs sm:text-sm">
-                      <li>Built booking and itinerary flows with a React frontend.</li>
-                      <li>Implemented speech-to-speech and speech-to-text translation to support multilingual conversations.</li>
-                      <li>Added pronunciation practice and reading exercises for language learners.</li>
-                      <li>Integrated FastAPI/Node.js backend APIs, Postgres, and automated tests for reliability.</li>
+                      <li>
+                        Built booking and itinerary flows with a React frontend.
+                      </li>
+                      <li>
+                        Implemented speech-to-speech and speech-to-text
+                        translation to support multilingual conversations.
+                      </li>
+                      <li>
+                        Added pronunciation practice and reading exercises for
+                        language learners.
+                      </li>
+                      <li>
+                        Integrated FastAPI/Node.js backend APIs, Postgres, and
+                        automated tests for reliability.
+                      </li>
                     </ul>
                   </div>
                 </div>
@@ -1081,7 +1299,11 @@ export default function App() {
                   B.S. Computer Science — STI College (Graduated)
                 </p>
                 <p className="mt-2 text-xs sm:text-sm">
-                  <strong className="text-zinc-900 dark:text-white">Tech Stack:</strong> Python, Node.js, JavaScript, TypeScript, Java, C#, React, FastAPI, Express, Postgres, MySQL, Supabase, HTML, Tailwind CSS
+                  <strong className="text-zinc-900 dark:text-white">
+                    Tech Stack:
+                  </strong>{" "}
+                  Python, Node.js, JavaScript, TypeScript, Java, springboot,
+                  React, FastAPI, Postgres, MySQL, HTML, Tailwind CSS
                 </p>
               </div>
             </div>
